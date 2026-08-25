@@ -1,6 +1,21 @@
 # Changelog
 
-## 0.1.1 — 2026-06-14
+## 0.1.2 — 2026-08-25
+
+Fixes automatic mounting: ext4 volumes now mount on insert & with
+`diskutil mount`, instead of requiring a manual `mount -F -t ext4`.
+
+- **Disk Arbitration finally probes Ext4Kit.** The extension's
+  `FSMediaTypes` declared the GPT "Linux filesystem" GUID with an empty
+  media-properties dictionary, which matches nothing — so the system never
+  routed a probe to Ext4Kit & no volume ever mounted through Disk
+  Arbitration, on any partition scheme. Each media type now carries the
+  `FSMediaProperties` (`Content Hint` + `Leaf`) form that Apple's own FSKit
+  msdos & exfat modules use.
+- **MBR partitions are recognized too.** Partitions of type `0x83` surface
+  with the `Linux` content hint rather than the GPT GUID — most notably
+  Raspberry Pi OS SD cards, whose `rootfs` previously showed up unmountable
+  next to an auto-mounted FAT32 `bootfs`. Both hints are now declared.
 
 Fixes a bug where freshly formatted volumes mounted read-only.
 

@@ -39,8 +39,29 @@
 
         <key>FSMediaTypes</key>
         <dict>
+            <!-- GPT: Linux filesystem partition type GUID -->
             <key>0FC63DAF-8483-4772-8E79-3D69D8477DE4</key>
-            <dict/>
+            <dict>
+                <key>FSMediaProperties</key>
+                <dict>
+                    <key>Content Hint</key>
+                    <string>0FC63DAF-8483-4772-8E79-3D69D8477DE4</string>
+                    <key>Leaf</key>
+                    <true/>
+                </dict>
+            </dict>
+            <!-- MBR: type 0x83 partitions surface with the "Linux" content
+                 hint (e.g. Raspberry Pi OS SD cards) -->
+            <key>Linux</key>
+            <dict>
+                <key>FSMediaProperties</key>
+                <dict>
+                    <key>Content Hint</key>
+                    <string>Linux</string>
+                    <key>Leaf</key>
+                    <true/>
+                </dict>
+            </dict>
         </dict>
 
         <key>FSActivateOptionSyntax</key>
